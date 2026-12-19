@@ -1,0 +1,484 @@
+/* CinnaTile@tylerlmelton — Cinnamon St stylesheet */
+
+/* Tile Preview Highlight */
+.tc-tile-preview {
+    background-color: rgba(53, 132, 228, 0.32);
+    border: 2px solid rgba(53, 132, 228, 0.92);
+    border-radius: 10px;
+}
+
+/* Full-screen Drag-to-Tile Zone Overlay */
+.tc-tiling-overlay {
+    background-color: transparent;
+}
+
+.tc-zone-tile {
+    background-color: rgba(24, 28, 36, 0.34);
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+}
+
+.tc-zone-tile:hover {
+    background-color: rgba(53, 132, 228, 0.16);
+    border: 2px solid rgba(53, 132, 228, 0.95);
+}
+
+.tc-zone-number {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 26px;
+    font-weight: bold;
+    background-color: rgba(20, 24, 31, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    padding: 6px 15px;
+}
+
+/* Top-Edge Snap Assistant */
+.tc-snap-assistant {
+    background-color: rgba(26, 29, 36, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.tc-snap-card {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+
+.tc-snap-card-active {
+    border: 1px solid rgba(98, 160, 234, 0.85);
+    background-color: rgba(53, 132, 228, 0.14);
+}
+
+.tc-snap-mini-tile {
+    background-color: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+}
+
+.tc-snap-mini-tile:hover {
+    background-color: rgba(53, 132, 228, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.tc-snap-card-label {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 11px;
+    text-align: center;
+}
+
+.tc-snap-card-label-active {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Window Suggestions Popup */
+.tc-suggestions-backdrop {
+    background-color: rgba(0, 0, 0, 0.14);
+}
+
+.tc-suggestions-target {
+    background-color: rgba(53, 132, 228, 0.12);
+    border: 2px solid rgba(53, 132, 228, 0.85);
+    border-radius: 10px;
+}
+
+.tc-suggestions-panel {
+    background-color: rgba(26, 29, 36, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 14px;
+    spacing: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.tc-suggestions-header {
+    spacing: 8px;
+    padding-bottom: 4px;
+}
+
+.tc-suggestions-title {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tc-suggestions-close {
+    color: rgba(255, 255, 255, 0.75);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+.tc-suggestions-close:hover {
+    color: #ffffff;
+    background-color: rgba(224, 82, 82, 0.85);
+}
+
+.tc-suggestions-list {
+    spacing: 6px;
+}
+
+.tc-suggestions-item {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.tc-suggestions-item:hover {
+    background-color: rgba(53, 132, 228, 0.35);
+    border: 1px solid rgba(98, 160, 234, 0.85);
+}
+
+.tc-suggestions-row {
+    spacing: 10px;
+}
+
+.tc-suggestions-item-label {
+    color: #f4f6f9;
+    font-size: 13px;
+}
+
+.tc-suggestions-hint {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    text-align: center;
+    padding-top: 2px;
+}
+
+/* Interactive Full-Screen Layout Editor */
+.tc-editor-root {
+    background-color: rgba(12, 15, 20, 0.72);
+}
+
+.tc-editor-canvas {
+    background-color: transparent;
+}
+
+.tc-editor-toolbar {
+    background-color: rgba(26, 30, 38, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    padding: 10px 14px;
+    spacing: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+.tc-editor-toolbar-row {
+    spacing: 8px;
+}
+
+.tc-editor-brand {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    padding-right: 6px;
+}
+
+.tc-editor-tabs {
+    spacing: 6px;
+}
+
+.tc-editor-tab {
+    color: rgba(255, 255, 255, 0.78);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.tc-editor-tab:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.tc-editor-tab-active {
+    color: #ffffff;
+    font-weight: bold;
+    background-color: rgba(53, 132, 228, 0.82);
+    border: 1px solid rgba(130, 185, 255, 0.9);
+}
+
+.tc-editor-field-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+}
+
+.tc-editor-entry {
+    width: 170px;
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 12px;
+    caret-color: #ffffff;
+    selected-color: #ffffff;
+    selection-background-color: rgba(53, 132, 228, 0.85);
+}
+
+.tc-editor-btn {
+    color: #f0f2f5;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    padding: 5px 12px;
+    font-size: 12px;
+}
+
+.tc-editor-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.tc-editor-btn-primary {
+    color: #ffffff;
+    font-weight: bold;
+    background-color: rgba(53, 132, 228, 0.9);
+    border: 1px solid rgba(130, 185, 255, 0.9);
+}
+
+.tc-editor-btn-primary:hover {
+    background-color: rgba(75, 150, 240, 1.0);
+}
+
+.tc-editor-btn-danger {
+    background-color: rgba(205, 65, 65, 0.75);
+    border: 1px solid rgba(240, 110, 110, 0.8);
+}
+
+.tc-editor-btn-danger:hover {
+    background-color: rgba(225, 75, 75, 0.95);
+}
+
+.tc-editor-hint {
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 11px;
+    text-align: right;
+    padding-left: 6px;
+}
+
+.tc-editor-tile {
+    background-color: rgba(42, 50, 66, 0.56);
+    border: 2px solid rgba(255, 255, 255, 0.34);
+    border-radius: 10px;
+}
+
+.tc-editor-tile:hover {
+    background-color: rgba(53, 132, 228, 0.24);
+    border: 2px solid rgba(98, 160, 234, 0.92);
+}
+
+.tc-editor-tile-info {
+    spacing: 2px;
+}
+
+.tc-editor-tile-num {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.tc-editor-tile-dim {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    text-align: center;
+}
+
+.tc-editor-tile-delete {
+    color: rgba(255, 255, 255, 0.85);
+    background-color: rgba(20, 24, 32, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tc-editor-tile-delete:hover {
+    color: #ffffff;
+    background-color: rgba(224, 72, 72, 0.95);
+    border: 1px solid rgba(255, 160, 160, 0.95);
+}
+
+.tc-editor-split-guide {
+    background-color: rgba(120, 200, 255, 0.95);
+    box-shadow: 0 0 8px rgba(53, 132, 228, 0.9);
+}
+
+.tc-editor-divider {
+    background-color: transparent;
+}
+
+.tc-editor-divider-pill {
+    background-color: rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+}
+
+.tc-editor-divider:hover .tc-editor-divider-pill {
+    background-color: rgba(98, 180, 255, 1.0);
+    box-shadow: 0 0 10px rgba(53, 132, 228, 0.95);
+}
+
+/* Visual Layout Switcher HUD */
+.tc-switcher-backdrop {
+    background-color: rgba(0, 0, 0, 0.42);
+}
+
+.tc-switcher-dialog {
+    background-color: rgba(26, 29, 36, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    padding: 18px;
+    spacing: 14px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.tc-switcher-header {
+    spacing: 12px;
+}
+
+.tc-switcher-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tc-switcher-grid {
+    spacing: 12px;
+}
+
+.tc-switcher-row {
+    spacing: 12px;
+}
+
+.tc-switcher-card {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 2px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 10px;
+}
+
+.tc-switcher-card:hover,
+.tc-switcher-card:focus {
+    background-color: rgba(53, 132, 228, 0.22);
+    border: 2px solid rgba(98, 160, 234, 0.95);
+}
+
+.tc-switcher-card-active {
+    border: 2px solid rgba(53, 132, 228, 0.92);
+    background-color: rgba(53, 132, 228, 0.15);
+}
+
+.tc-switcher-card-inner {
+    spacing: 6px;
+}
+
+.tc-switcher-preview {
+    background-color: rgba(12, 15, 22, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+}
+
+.tc-switcher-mini-tile {
+    background-color: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+}
+
+.tc-switcher-card:hover .tc-switcher-mini-tile,
+.tc-switcher-card:focus .tc-switcher-mini-tile {
+    background-color: rgba(98, 160, 234, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.tc-switcher-card-name {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.tc-switcher-card-sub {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    text-align: center;
+}
+
+.tc-switcher-hint {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Transient Toast OSD */
+.tc-toast {
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    background-color: rgba(24, 28, 36, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 8px 18px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* Windows 11-style Maximize-Button Hover Snap Layouts Popup */
+.tc-maxhover-popup {
+    background-color: rgba(26, 29, 36, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.tc-maxhover-root {
+    spacing: 10px;
+}
+
+.tc-maxhover-grid {
+    spacing: 10px;
+}
+
+.tc-maxhover-row {
+    spacing: 10px;
+}
+
+.tc-maxhover-card {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+}
+
+.tc-maxhover-zone {
+    background-color: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 4px;
+}
+
+.tc-maxhover-footer {
+    spacing: 8px;
+}
+
+.tc-maxhover-btn {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tc-maxhover-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.tc-maxhover-btn-disabled {
+    opacity: 0.38;
+}
+

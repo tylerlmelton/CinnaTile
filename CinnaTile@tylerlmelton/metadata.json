@@ -1,0 +1,15 @@
+{
+    "uuid": "CinnaTile@tylerlmelton",
+    "name": "CinnaTile",
+    "author": "tylerlmelton",
+    "version": "1.0.0",
+    "description": "Modern window tiling for Cinnamon inspired by Tiling Shell & Windows 11 Snap Layouts — Maximize-button hover Snap Layouts, top-edge Snap Assistant, drag-to-tile zones, smart adjacent window resizing, interactive Layout Editor, system theme matching, gaps, and keyboard shortcuts.",
+    "url": "https://github.com/tylerlmelton/CinnaTile",
+    "cinnamon-version": [
+        "6.0",
+        "6.2",
+        "6.4",
+        "6.6",
+        "6.8"
+    ]
+}

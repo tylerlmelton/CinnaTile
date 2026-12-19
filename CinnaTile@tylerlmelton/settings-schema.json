@@ -1,0 +1,489 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": [
+            "general",
+            "layouts",
+            "appearance",
+            "shortcuts",
+            "about"
+        ],
+        "general": {
+            "type": "page",
+            "title": "General",
+            "sections": [
+                "section-tiling-modes",
+                "section-behavior"
+            ]
+        },
+        "layouts": {
+            "type": "page",
+            "title": "Layouts",
+            "sections": [
+                "section-layout-tools",
+                "section-layout-scope"
+            ]
+        },
+        "appearance": {
+            "type": "page",
+            "title": "Appearance",
+            "sections": [
+                "section-gaps",
+                "section-visuals"
+            ]
+        },
+        "shortcuts": {
+            "type": "page",
+            "title": "Shortcuts",
+            "sections": [
+                "section-kb-navigation",
+                "section-kb-span",
+                "section-kb-direct",
+                "section-kb-tools"
+            ]
+        },
+        "about": {
+            "type": "page",
+            "title": "About",
+            "sections": [
+                "section-about"
+            ]
+        },
+        "section-tiling-modes": {
+            "type": "section",
+            "title": "Tiling & Snapping Modes",
+            "keys": [
+                "enable-snap-assistant",
+                "snap-assistant-threshold",
+                "enable-maximize-hover",
+                "maximize-hover-delay",
+                "enable-tiling-overlay",
+                "activation-key",
+                "span-multiple-tiles-key",
+                "enable-edge-tiling"
+            ]
+        },
+        "section-behavior": {
+            "type": "section",
+            "title": "Window Behavior",
+            "keys": [
+                "override-native-tiling",
+                "restore-window-size-on-drag",
+                "enable-resize-complementing",
+                "resize-complementing-skip-key",
+                "enable-window-suggestions",
+                "snap-assistant-activates-layout"
+            ]
+        },
+        "section-layout-tools": {
+            "type": "section",
+            "title": "Manage Layouts",
+            "keys": [
+                "layout-tools-info",
+                "open-layout-editor-btn",
+                "open-layout-switcher-btn",
+                "reset-layouts-btn"
+            ]
+        },
+        "section-layout-scope": {
+            "type": "section",
+            "title": "Workspace & Monitor Scope",
+            "keys": [
+                "per-workspace-layouts"
+            ]
+        },
+        "section-gaps": {
+            "type": "section",
+            "title": "Gaps & Margins",
+            "keys": [
+                "inner-gap",
+                "outer-gap",
+                "smart-gaps"
+            ]
+        },
+        "section-visuals": {
+            "type": "section",
+            "title": "Overlay Styling",
+            "keys": [
+                "enable-animations",
+                "follow-theme-accent",
+                "highlight-color",
+                "border-color",
+                "border-radius",
+                "show-tile-numbers"
+            ]
+        },
+        "section-kb-navigation": {
+            "type": "section",
+            "title": "Move & Snap Active Window",
+            "keys": [
+                "kb-snap-left",
+                "kb-snap-right",
+                "kb-snap-up",
+                "kb-snap-down",
+                "kb-untile",
+                "kb-center"
+            ]
+        },
+        "section-kb-span": {
+            "type": "section",
+            "title": "Expand Window Across Multiple Tiles",
+            "keys": [
+                "kb-span-left",
+                "kb-span-right",
+                "kb-span-up",
+                "kb-span-down"
+            ]
+        },
+        "section-kb-direct": {
+            "type": "section",
+            "title": "Snap Directly to Tile Number",
+            "keys": [
+                "kb-tile-1",
+                "kb-tile-2",
+                "kb-tile-3",
+                "kb-tile-4",
+                "kb-tile-5",
+                "kb-tile-6"
+            ]
+        },
+        "section-kb-tools": {
+            "type": "section",
+            "title": "Layout Switcher & Editor",
+            "keys": [
+                "kb-cycle-layout",
+                "kb-layout-switcher",
+                "kb-layout-editor"
+            ]
+        },
+        "section-about": {
+            "type": "section",
+            "title": "CinnaTile",
+            "keys": [
+                "about-version-label",
+                "about-description-label"
+            ]
+        }
+    },
+    "enable-snap-assistant": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable top-edge Snap Assistant",
+        "tooltip": "Drag a window to the top edge of any monitor to reveal a Windows 11-style layout picker"
+    },
+    "snap-assistant-threshold": {
+        "type": "spinbutton",
+        "default": 24,
+        "min": 8,
+        "max": 80,
+        "step": 2,
+        "units": "px",
+        "description": "Snap Assistant top-edge trigger height",
+        "tooltip": "Distance from the top of the monitor work area that activates the Snap Assistant",
+        "dependency": "enable-snap-assistant"
+    },
+    "enable-maximize-hover": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable Maximize-button hover Snap Layouts (Windows 11 style)",
+        "tooltip": "Hover over any window's maximize button to reveal a floating Snap Layouts dropdown directly below it"
+    },
+    "maximize-hover-delay": {
+        "type": "spinbutton",
+        "default": 450,
+        "min": 150,
+        "max": 1200,
+        "step": 50,
+        "units": "ms",
+        "description": "Maximize button hover delay",
+        "tooltip": "How long to rest the pointer over a window's maximize button before the Snap Layouts popup appears",
+        "dependency": "enable-maximize-hover"
+    },
+    "enable-tiling-overlay": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable drag-to-tile zone overlay",
+        "tooltip": "Display the active layout's tiling zones while dragging a window"
+    },
+    "activation-key": {
+        "type": "combobox",
+        "default": "ctrl",
+        "description": "Zone overlay activation trigger",
+        "tooltip": "Key to hold while dragging a window to reveal tiling zones (or choose Always to show on every drag)",
+        "options": {
+            "Ctrl": "ctrl",
+            "Alt": "alt",
+            "Shift": "shift",
+            "Super": "super",
+            "Right Mouse Button": "rightclick",
+            "Always while dragging": "always"
+        },
+        "dependency": "enable-tiling-overlay"
+    },
+    "span-multiple-tiles-key": {
+        "type": "combobox",
+        "default": "alt",
+        "description": "Span multiple tiles modifier",
+        "tooltip": "Hold this key while hovering tiles to span the window across multiple zones",
+        "options": {
+            "Alt": "alt",
+            "Shift": "shift",
+            "Ctrl": "ctrl",
+            "Super": "super",
+            "Disabled": "none"
+        },
+        "dependency": "enable-tiling-overlay"
+    },
+    "enable-edge-tiling": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable screen-edge & corner tiling",
+        "tooltip": "Drag windows to left/right screen edges or corners to snap into halves or quarters with your configured gaps"
+    },
+    "override-native-tiling": {
+        "type": "switch",
+        "default": true,
+        "description": "Temporarily disable Cinnamon's built-in edge tiling",
+        "tooltip": "Prevents Muffin's default snap preview from conflicting with Snap Assistant and custom edge tiling. Your original setting is restored when this extension is disabled."
+    },
+    "restore-window-size-on-drag": {
+        "type": "switch",
+        "default": true,
+        "description": "Restore original window size when dragging out of a tile",
+        "tooltip": "When you grab and move a tiled window, restore its previous floating dimensions"
+    },
+    "enable-resize-complementing": {
+        "type": "switch",
+        "default": true,
+        "description": "Resize adjacent tiled windows together",
+        "tooltip": "When dragging a shared border or corner of a tiled window, automatically resize adjacent tiled windows to keep the layout flush"
+    },
+    "resize-complementing-skip-key": {
+        "type": "combobox",
+        "default": "alt",
+        "description": "Hold key to resize window independently",
+        "tooltip": "Hold this modifier when starting a resize to temporarily resize only the grabbed window without affecting adjacent windows",
+        "options": {
+            "Alt": "alt",
+            "Ctrl": "ctrl",
+            "Shift": "shift",
+            "Super": "super",
+            "Disabled": "none"
+        },
+        "dependency": "enable-resize-complementing"
+    },
+    "enable-window-suggestions": {
+        "type": "switch",
+        "default": true,
+        "description": "Show window suggestions for remaining empty tiles",
+        "tooltip": "After snapping a window, offer a quick picker of other open windows to fill remaining empty tiles"
+    },
+    "snap-assistant-activates-layout": {
+        "type": "switch",
+        "default": true,
+        "description": "Switch active monitor layout when using Snap Assistant",
+        "tooltip": "Dropping a window onto a layout inside the Snap Assistant also sets that layout as active for the monitor",
+        "dependency": "enable-snap-assistant"
+    },
+    "layout-tools-info": {
+        "type": "label",
+        "description": "Use the interactive on-screen Layout Editor to create, split, resize, and delete custom layouts. Click a tile to split vertically, Shift+Click to split horizontally, drag dividers to resize, and right-click or click X to remove a tile."
+    },
+    "open-layout-editor-btn": {
+        "type": "button",
+        "description": "Open Interactive Layout Editor",
+        "callback": "openLayoutEditor"
+    },
+    "open-layout-switcher-btn": {
+        "type": "button",
+        "description": "Open Layout Switcher",
+        "callback": "openLayoutSwitcher"
+    },
+    "reset-layouts-btn": {
+        "type": "button",
+        "description": "Reset All Layouts to Defaults",
+        "callback": "resetLayouts"
+    },
+    "per-workspace-layouts": {
+        "type": "switch",
+        "default": false,
+        "description": "Remember active layout per workspace",
+        "tooltip": "When enabled, each workspace and monitor pair keeps its own active tiling layout"
+    },
+    "inner-gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Inner gap between tiled windows"
+    },
+    "outer-gap": {
+        "type": "spinbutton",
+        "default": 8,
+        "min": 0,
+        "max": 64,
+        "step": 1,
+        "units": "px",
+        "description": "Outer gap around screen work area"
+    },
+    "smart-gaps": {
+        "type": "switch",
+        "default": false,
+        "description": "Smart gaps (no outer gap for full-screen tiles)",
+        "tooltip": "Removes outer gaps when a tile spans the entire monitor work area"
+    },
+    "enable-animations": {
+        "type": "switch",
+        "default": true,
+        "description": "Enable smooth overlay animations"
+    },
+    "follow-theme-accent": {
+        "type": "switch",
+        "default": true,
+        "description": "Follow system theme accent color",
+        "tooltip": "CinnaTile automatically matches your Cinnamon theme's light/dark surfaces and text. Keep this enabled to also match your theme's accent color, or disable it to pick custom tile highlight colors."
+    },
+    "highlight-color": {
+        "type": "colorchooser",
+        "default": "rgba(53, 132, 228, 0.32)",
+        "description": "Custom tile highlight fill color",
+        "dependency": "!follow-theme-accent"
+    },
+    "border-color": {
+        "type": "colorchooser",
+        "default": "rgba(53, 132, 228, 0.92)",
+        "description": "Custom tile highlight border color",
+        "dependency": "!follow-theme-accent"
+    },
+    "border-radius": {
+        "type": "spinbutton",
+        "default": 10,
+        "min": 0,
+        "max": 24,
+        "step": 1,
+        "units": "px",
+        "description": "Preview & overlay corner radius"
+    },
+    "show-tile-numbers": {
+        "type": "switch",
+        "default": true,
+        "description": "Show tile numbers in drag overlay"
+    },
+    "kb-snap-left": {
+        "type": "keybinding",
+        "default": "<Super><Alt>Left",
+        "description": "Tile active window left"
+    },
+    "kb-snap-right": {
+        "type": "keybinding",
+        "default": "<Super><Alt>Right",
+        "description": "Tile active window right"
+    },
+    "kb-snap-up": {
+        "type": "keybinding",
+        "default": "<Super><Alt>Up",
+        "description": "Tile active window up"
+    },
+    "kb-snap-down": {
+        "type": "keybinding",
+        "default": "<Super><Alt>Down",
+        "description": "Tile active window down"
+    },
+    "kb-untile": {
+        "type": "keybinding",
+        "default": "<Super><Alt>BackSpace",
+        "description": "Untile / restore floating window size"
+    },
+    "kb-center": {
+        "type": "keybinding",
+        "default": "<Super><Alt>c",
+        "description": "Center active window on monitor"
+    },
+    "kb-span-left": {
+        "type": "keybinding",
+        "default": "<Super><Shift><Alt>Left",
+        "description": "Span tiled window to the left"
+    },
+    "kb-span-right": {
+        "type": "keybinding",
+        "default": "<Super><Shift><Alt>Right",
+        "description": "Span tiled window to the right"
+    },
+    "kb-span-up": {
+        "type": "keybinding",
+        "default": "<Super><Shift><Alt>Up",
+        "description": "Span tiled window upward"
+    },
+    "kb-span-down": {
+        "type": "keybinding",
+        "default": "<Super><Shift><Alt>Down",
+        "description": "Span tiled window downward"
+    },
+    "kb-tile-1": {
+        "type": "keybinding",
+        "default": "<Super><Alt>1",
+        "description": "Snap window to Tile 1"
+    },
+    "kb-tile-2": {
+        "type": "keybinding",
+        "default": "<Super><Alt>2",
+        "description": "Snap window to Tile 2"
+    },
+    "kb-tile-3": {
+        "type": "keybinding",
+        "default": "<Super><Alt>3",
+        "description": "Snap window to Tile 3"
+    },
+    "kb-tile-4": {
+        "type": "keybinding",
+        "default": "<Super><Alt>4",
+        "description": "Snap window to Tile 4"
+    },
+    "kb-tile-5": {
+        "type": "keybinding",
+        "default": "<Super><Alt>5",
+        "description": "Snap window to Tile 5"
+    },
+    "kb-tile-6": {
+        "type": "keybinding",
+        "default": "<Super><Alt>6",
+        "description": "Snap window to Tile 6"
+    },
+    "kb-cycle-layout": {
+        "type": "keybinding",
+        "default": "<Super><Alt>Tab",
+        "description": "Cycle to next tiling layout"
+    },
+    "kb-layout-switcher": {
+        "type": "keybinding",
+        "default": "<Super><Alt>l",
+        "description": "Open Layout Switcher HUD"
+    },
+    "kb-layout-editor": {
+        "type": "keybinding",
+        "default": "<Super><Alt>e",
+        "description": "Open Interactive Layout Editor"
+    },
+    "about-version-label": {
+        "type": "label",
+        "description": "Version: 1.0.0  •  UUID: CinnaTile@tylerlmelton"
+    },
+    "about-description-label": {
+        "type": "label",
+        "description": "Modern window tiling for Cinnamon 6.x — Maximize-button hover Snap Layouts, top-edge Snap Assistant, drag-to-tile zones, smart adjacent window resizing, interactive Layout Editor, system theme matching, gaps, and keyboard shortcuts."
+    },
+    "active-layout-id": {
+        "type": "generic",
+        "default": "layout-2col"
+    },
+    "layouts-json": {
+        "type": "generic",
+        "default": ""
+    },
+    "monitor-layouts-json": {
+        "type": "generic",
+        "default": "{}"
+    }
+}

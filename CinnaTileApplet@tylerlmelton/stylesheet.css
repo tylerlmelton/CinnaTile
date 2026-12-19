@@ -1,0 +1,193 @@
+/* CinnaTileApplet@tylerlmelton — Companion applet stylesheet
+ * Panel highlight & floating popup geometry match Fluent Tray and Controls & Fluent Calendar */
+
+.ct-applet-host-box,
+.ct-applet-host-box:hover,
+.ct-applet-host-box:checked,
+.ct-applet-host-box:active,
+.ct-applet-host-box:focus {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    spacing: 0;
+}
+
+.ct-fluent-slot {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    spacing: 0;
+}
+
+.ct-fluent-slot.ct-panel-dark {
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.ct-fluent-slot.ct-panel-light {
+    color: rgba(24, 24, 24, 0.92);
+}
+
+.ct-fluent-tile {
+    padding: 0 6px;
+    margin: 4px 1px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    transition-duration: 120ms;
+}
+
+.ct-fluent-tile-vertical {
+    padding: 6px 0;
+    margin: 1px 4px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background-color: transparent;
+    transition-duration: 120ms;
+}
+
+/* Fluent Dark panel highlight states */
+.ct-fluent-slot.ct-panel-dark:hover .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-dark:hover .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+.ct-fluent-slot.ct-panel-dark.ct-open .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-dark.ct-open .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ct-fluent-slot.ct-panel-dark.ct-open:hover .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-dark.ct-open:hover .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ct-fluent-slot.ct-panel-dark.ct-pressed .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-dark.ct-pressed .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+}
+
+/* Fluent Light panel highlight states */
+.ct-fluent-slot.ct-panel-light:hover .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-light:hover .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.65);
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.ct-fluent-slot.ct-panel-light.ct-open .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-light.ct-open .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 0, 0, 0.09);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.ct-fluent-slot.ct-panel-light.ct-open:hover .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-light.ct-open:hover .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.96);
+    border-color: rgba(0, 0, 0, 0.11);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+}
+
+.ct-fluent-slot.ct-panel-light.ct-pressed .ct-fluent-tile,
+.ct-fluent-slot.ct-panel-light.ct-pressed .ct-fluent-tile-vertical {
+    background-color: rgba(255, 255, 255, 0.45);
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: none;
+}
+
+.ct-applet-host-box:highlight .ct-fluent-tile,
+.ct-applet-host-box:highlight .ct-fluent-tile-vertical {
+    background-color: rgba(192, 28, 40, 0.5);
+}
+
+/* Floating Fluent popup menu gap & rounded corners */
+.menu.ct-applet-menu,
+.menu.ct-applet-menu.menu-top,
+.menu.ct-applet-menu.menu-bottom,
+.menu.ct-applet-menu.menu-left,
+.menu.ct-applet-menu.menu-right {
+    margin: 6px;
+    border-radius: 10px;
+}
+
+/* Popup content */
+.ct-applet-menu-container {
+    padding: 8px 12px 10px 12px;
+    spacing: 10px;
+}
+
+.ct-applet-header {
+    spacing: 12px;
+    padding: 0 2px 2px 2px;
+}
+
+.ct-applet-title {
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.ct-applet-active-badge {
+    font-size: 0.85em;
+    opacity: 0.72;
+}
+
+.ct-applet-grid {
+    spacing: 8px;
+}
+
+.ct-applet-row {
+    spacing: 8px;
+}
+
+.ct-applet-card {
+    padding: 6px;
+    border-radius: 8px;
+    background-color: rgba(128, 128, 128, 0.12);
+    border: 2px solid rgba(128, 128, 128, 0.22);
+    transition-duration: 100ms;
+}
+
+.ct-applet-card-inner {
+    spacing: 5px;
+}
+
+.ct-applet-preview {
+    border-radius: 5px;
+    background-color: rgba(128, 128, 128, 0.14);
+}
+
+.ct-applet-mini-tile {
+    border-radius: 3px;
+    background-color: rgba(128, 128, 128, 0.36);
+    border: 1px solid rgba(128, 128, 128, 0.45);
+}
+
+.ct-applet-card-name {
+    font-size: 0.82em;
+    text-align: center;
+}
+
+.ct-applet-card-active .ct-applet-card-name {
+    font-weight: bold;
+}
+
+.ct-applet-disconnected {
+    padding: 10px 14px;
+    spacing: 6px;
+}
+
+.ct-applet-disconnected-msg {
+    font-size: 0.9em;
+    opacity: 0.78;
+}

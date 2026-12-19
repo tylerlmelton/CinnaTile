@@ -1,0 +1,15 @@
+# Editor & IDE files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Logs & temporary files
+*.log
+*.bak
+*.orig
