@@ -2,6 +2,19 @@
 
 A modern window tiling extension (and companion panel applet) for **Cinnamon 6.x** (tested on Cinnamon 6.6 and 6.8), inspired by GNOME's [Tiling Shell](https://github.com/domferr/tilingshell) and Windows 11 Snap Layouts.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="screenshots/cinnatile-applet.png" alt="CinnaTile Applet" width="400" /></td>
+    <td><img src="screenshots/maximize-button-hover-snap-layouts.png" alt="Window Controls Snap Layouts" width="400" /></td>
+  </tr>
+  <tr>
+    <td><img src="screenshots/top-edge-snap-assistant.png" alt="Top Edge Snap Assistant" width="400" /></td>
+    <td><img src="screenshots/layout-editor49.png" alt="Layout Editor" width="400" /></td>
+  </tr>
+</table>
+
 ## Components
 
 - **`CinnaTile@tylerlmelton`** — Core Cinnamon window tiling extension
