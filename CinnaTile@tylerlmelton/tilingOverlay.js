@@ -10,6 +10,7 @@ const Me = (typeof Extension.getCurrentExtension === 'function')
     ? Extension.getCurrentExtension()
     : null;
 const Layouts = Me ? Me.imports.layouts : require('./layouts');
+const BackdropBlur = Me ? Me.imports.backdropBlur : require('./backdropBlur');
 
 var TilingOverlay = class TilingOverlay {
     constructor(getConfigFn, tiler, previewOverlay) {
@@ -113,14 +114,26 @@ var TilingOverlay = class TilingOverlay {
         }
     }
 
-    _rebuildTiles() {
+    _clearTiles() {
+        for (let i = 0; i < this._tileActors.length; i++) {
+            let item = this._tileActors[i];
+            if (item.backdrop) {
+                item.backdrop.destroy();
+                item.backdrop = null;
+            }
+        }
         this.actor.destroy_all_children();
         this._tileActors = [];
+    }
+
+    _rebuildTiles() {
+        this._clearTiles();
 
         let cfg = this._getConfig();
         let theme = cfg.theme;
         let wa = this._workArea;
         let radius = cfg.borderRadius;
+        let blur = Math.max(0, Number(cfg.overlayBlur) || 0);
 
         this.actor.set_position(wa.x, wa.y);
         this.actor.set_size(wa.width, wa.height);
@@ -135,11 +148,23 @@ var TilingOverlay = class TilingOverlay {
                 tile, wa, cfg.innerGap, cfg.outerGap, cfg.smartGaps
             );
 
+            let container = new Clutter.Actor({ reactive: false });
+            container.set_position(rect.x - wa.x, rect.y - wa.y);
+            container.set_size(rect.width, rect.height);
+            this.actor.add_child(container);
+
+            let backdrop = null;
+            if (blur > 0) {
+                backdrop = new BackdropBlur.BackdropBlur();
+                container.add_child(backdrop.actor);
+                backdrop.update(rect, blur, radius);
+            }
+
             let box = new St.Bin({
                 style_class: 'tc-zone-tile',
                 reactive: false
             });
-            box.set_position(rect.x - wa.x, rect.y - wa.y);
+            box.set_position(0, 0);
             box.set_size(rect.width, rect.height);
             box.set_style(defaultZoneStyle);
 
@@ -160,8 +185,8 @@ var TilingOverlay = class TilingOverlay {
                 box.set_child(badge);
             }
 
-            this.actor.add_child(box);
-            this._tileActors.push({ actor: box, rect, tile, highlighted: false });
+            container.add_child(box);
+            this._tileActors.push({ container, backdrop, actor: box, rect, tile, highlighted: false });
         }
     }
 
@@ -270,10 +295,10 @@ var TilingOverlay = class TilingOverlay {
 
     destroy() {
         this.actor.remove_all_transitions();
+        this._clearTiles();
         if (this.actor.get_parent())
             this.actor.get_parent().remove_child(this.actor);
         this.actor.destroy();
         this.actor = null;
-        this._tileActors = [];
     }
 };

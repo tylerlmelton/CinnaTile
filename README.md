@@ -1,4 +1,4 @@
-# CinnaTile v1.0.0
+# CinnaTile v1.1.1
 
 A modern window tiling extension (and companion panel applet) for **Cinnamon 6.x** (tested on Cinnamon 6.6 and 6.8), inspired by GNOME's [Tiling Shell](https://github.com/domferr/tilingshell) and Windows 11 Snap Layouts.
 
@@ -12,6 +12,9 @@ A modern window tiling extension (and companion panel applet) for **Cinnamon 6.x
   <tr>
     <td><img src="screenshots/top-edge-snap-assistant.png" alt="Top Edge Snap Assistant" width="400" /></td>
     <td><img src="screenshots/layout-editor49.png" alt="Layout Editor" width="400" /></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="screenshots/overlay-backdrop-blur.png" alt="Overlay Backdrop Blur" width="400" /></td>
   </tr>
 </table>
 
@@ -38,6 +41,7 @@ A modern window tiling extension (and companion panel applet) for **Cinnamon 6.x
 - **Window Suggestions** — After snapping a window, optionally displays a clean quick-pick card inside remaining empty tiles to snap other open windows with one click.
 - **Screen-Edge & Corner Tiling** — Drag to left/right screen edges or corners to snap into halves or quarters while respecting your configured gaps.
 - **Gaps & Smart Gaps** — Configurable inner gaps, outer gaps, corner radius, and optional smart gaps.
+- **Frosted-Glass Overlay Backdrop Blur** — Real-time GPU Gaussian backdrop blur behind tile previews and drag-to-tile zone overlays, with a live-preview intensity slider in **Appearance → Overlay Styling**.
 - **Multi-Monitor & Per-Workspace Layouts** — Independent layouts per monitor (and optionally per workspace), plus cross-monitor keyboard tiling.
 - **Safe Native Tiling Override** — Optionally disables Muffin's built-in `edge-tiling` while active so previews don't fight each other, and automatically restores your previous setting when disabled.
 
@@ -55,11 +59,8 @@ Clone the repository and run `install.sh` (installs both the extension and compa
 git clone https://github.com/tylerlmelton/CinnaTile.git
 cd CinnaTile
 
-# Copy install (extension + companion applet):
+# Install extension + companion applet:
 bash install.sh
-
-# Or symlink install for development (edits take effect on Cinnamon reload):
-bash install.sh --symlink
 
 # Optional: install only one component:
 bash install.sh --extension-only

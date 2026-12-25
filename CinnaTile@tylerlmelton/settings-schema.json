@@ -110,6 +110,7 @@
                 "highlight-color",
                 "border-color",
                 "border-radius",
+                "overlay-blur",
                 "show-tile-numbers"
             ]
         },
@@ -366,6 +367,16 @@
         "units": "px",
         "description": "Preview & overlay corner radius"
     },
+    "overlay-blur": {
+        "type": "scale",
+        "default": 16,
+        "min": 0,
+        "max": 48,
+        "step": 1,
+        "show-value": true,
+        "description": "Preview & zone overlay background blur",
+        "tooltip": "Drag to adjust frosted-glass blur radius with a live on-screen preview (0 disables blur)"
+    },
     "show-tile-numbers": {
         "type": "switch",
         "default": true,
@@ -468,7 +479,7 @@
     },
     "about-version-label": {
         "type": "label",
-        "description": "Version: 1.0.0  •  UUID: CinnaTile@tylerlmelton"
+        "description": "Version: 1.1.1  •  UUID: CinnaTile@tylerlmelton"
     },
     "about-description-label": {
         "type": "label",

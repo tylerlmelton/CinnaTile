@@ -98,6 +98,7 @@ class CinnaTileExtension {
         // Toast HUD
         this._toastActor = null;
         this._toastTimeoutId = 0;
+        this._blurPreviewTimeoutId = 0;
 
         // Subsystems
         this._accentTracker = null;
@@ -190,7 +191,7 @@ class CinnaTileExtension {
         this._registerAllHotkeys();
         this._registerBridge();
 
-        global.log(`[${this._uuid}] v${this._metadata.version || '1.0.0'} enabled`);
+        global.log(`[${this._uuid}] v${this._metadata.version || '1.1.1'} enabled`);
     }
 
     disable() {
@@ -200,6 +201,10 @@ class CinnaTileExtension {
         if (this._suggestionTimeoutId > 0) {
             GLib.source_remove(this._suggestionTimeoutId);
             this._suggestionTimeoutId = 0;
+        }
+        if (this._blurPreviewTimeoutId > 0) {
+            GLib.source_remove(this._blurPreviewTimeoutId);
+            this._blurPreviewTimeoutId = 0;
         }
         this._hideToast();
 
@@ -269,6 +274,7 @@ class CinnaTileExtension {
         this._settings.bind('highlight-color', 'highlightColor', () => this._notifyBridge());
         this._settings.bind('border-color', 'borderColor', () => this._notifyBridge());
         this._settings.bind('border-radius', 'borderRadius');
+        this._settings.bind('overlay-blur', 'overlayBlur', () => this._onOverlayBlurChanged());
         this._settings.bind('show-tile-numbers', 'showTileNumbers');
 
         this._settings.bind('active-layout-id', 'activeLayoutId');
@@ -345,6 +351,7 @@ class CinnaTileExtension {
             accent: accent,
             theme: theme,
             borderRadius: this.borderRadius,
+            overlayBlur: this.overlayBlur,
             showTileNumbers: this.showTileNumbers
         };
     }
@@ -1044,6 +1051,54 @@ class CinnaTileExtension {
             }
         }
         return bestIdx;
+    }
+
+    // -------------------------------------------------------------------------
+    // Live Blur Preview (Settings Slider Feedback)
+    // -------------------------------------------------------------------------
+
+    _onOverlayBlurChanged() {
+        if (!this._preview || !this._tiler || this._dragWindow)
+            return;
+        if ((this._editor && this._editor.isOpen()) ||
+            (this._switcher && this._switcher.isOpen())) {
+            return;
+        }
+
+        let monIdx = Main.layoutManager.currentMonitor
+            ? Main.layoutManager.currentMonitor.index
+            : Main.layoutManager.primaryIndex;
+        let wa = this._tiler.getWorkArea(monIdx);
+        let cfg = this._getConfig();
+
+        let rect = null;
+        let layout = this._getActiveLayoutForMonitor(monIdx);
+        if (layout && layout.tiles && layout.tiles.length > 0) {
+            rect = Layouts.computeTilePixelRect(
+                layout.tiles[0], wa, cfg.innerGap, cfg.outerGap, cfg.smartGaps
+            );
+        } else {
+            let halfW = Math.round((wa.width - cfg.outerGap * 2 - cfg.innerGap) / 2);
+            rect = {
+                x: wa.x + cfg.outerGap,
+                y: wa.y + cfg.outerGap,
+                width: Math.max(100, halfW),
+                height: Math.max(100, wa.height - cfg.outerGap * 2)
+            };
+        }
+
+        this._preview.show(rect);
+
+        if (this._blurPreviewTimeoutId > 0) {
+            GLib.source_remove(this._blurPreviewTimeoutId);
+            this._blurPreviewTimeoutId = 0;
+        }
+        this._blurPreviewTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1600, () => {
+            this._blurPreviewTimeoutId = 0;
+            if (this._preview && !this._dragWindow)
+                this._preview.hide();
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     // -------------------------------------------------------------------------

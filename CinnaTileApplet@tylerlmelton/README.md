@@ -1,4 +1,4 @@
-# CinnaTile Companion Applet v1.0.0 (`CinnaTileApplet@tylerlmelton`)
+# CinnaTile Companion Applet v1.1.1 (`CinnaTileApplet@tylerlmelton`)
 
 Companion panel applet for the **CinnaTile** (`CinnaTile@tylerlmelton`) Cinnamon window tiling extension.
 

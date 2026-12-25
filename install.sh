@@ -11,15 +11,11 @@ APPLET_SRC="${SRC_DIR}/${APPLET_UUID}"
 EXT_DEST="${HOME}/.local/share/cinnamon/extensions/${EXT_UUID}"
 APPLET_DEST="${HOME}/.local/share/cinnamon/applets/${APPLET_UUID}"
 
-SYMLINK=0
 INSTALL_EXT=1
 INSTALL_APPLET=1
 
 for arg in "$@"; do
     case "${arg}" in
-        --symlink)
-            SYMLINK=1
-            ;;
         --extension-only)
             INSTALL_APPLET=0
             ;;
@@ -27,10 +23,9 @@ for arg in "$@"; do
             INSTALL_EXT=0
             ;;
         -h|--help)
-            echo "Usage: bash install.sh [--symlink] [--extension-only | --applet-only]"
+            echo "Usage: bash install.sh [--extension-only | --applet-only]"
             echo ""
             echo "Options:"
-            echo "  --symlink         Symlink into ~/.local/share/cinnamon/ (for development)"
             echo "  --extension-only  Install only the CinnaTile extension"
             echo "  --applet-only     Install only the companion panel applet"
             exit 0
@@ -59,13 +54,8 @@ install_xlet() {
         rm -rf "${dest}"
     fi
 
-    if [ "${SYMLINK}" -eq 1 ]; then
-        ln -s "${src}" "${dest}"
-        echo "Symlinked ${name}: ${src} -> ${dest}"
-    else
-        cp -a "${src}" "${dest}"
-        echo "Installed ${name} to ${dest}"
-    fi
+    cp -a "${src}" "${dest}"
+    echo "Installed ${name} to ${dest}"
 }
 
 if [ "${INSTALL_EXT}" -eq 1 ]; then

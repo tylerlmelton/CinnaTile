@@ -5,6 +5,12 @@ const Clutter = imports.gi.Clutter;
 const St = imports.gi.St;
 const Main = imports.ui.main;
 
+const Extension = imports.ui.extension;
+const Me = (typeof Extension.getCurrentExtension === 'function')
+    ? Extension.getCurrentExtension()
+    : null;
+const BackdropBlur = Me ? Me.imports.backdropBlur : require('./backdropBlur');
+
 var TilePreviewOverlay = class TilePreviewOverlay {
     constructor(getConfigFn) {
         this._getConfig = getConfigFn;
@@ -13,12 +19,21 @@ var TilePreviewOverlay = class TilePreviewOverlay {
         this._lastStyle = null;
         this._lastBelowActor = null;
 
-        this.actor = new St.Widget({
-            style_class: 'tc-tile-preview',
+        this.actor = new Clutter.Actor({
             reactive: false,
             visible: false
         });
         this.actor.set_pivot_point(0, 0);
+
+        this._backdrop = new BackdropBlur.BackdropBlur();
+        this.actor.add_child(this._backdrop.actor);
+
+        this._surface = new St.Widget({
+            style_class: 'tc-tile-preview',
+            reactive: false
+        });
+        this.actor.add_child(this._surface);
+
         Main.uiGroup.add_child(this.actor);
     }
 
@@ -29,7 +44,7 @@ var TilePreviewOverlay = class TilePreviewOverlay {
             `border-radius: ${cfg.borderRadius}px;`;
         if (style !== this._lastStyle) {
             this._lastStyle = style;
-            this.actor.set_style(style);
+            this._surface.set_style(style);
         }
     }
 
@@ -44,6 +59,9 @@ var TilePreviewOverlay = class TilePreviewOverlay {
             this._lastRect.y === rect.y &&
             this._lastRect.width === rect.width &&
             this._lastRect.height === rect.height) {
+            let cfg = this._getConfig();
+            this._applyDynamicStyle(cfg);
+            this._backdrop.update(this._lastRect, cfg.overlayBlur, cfg.borderRadius);
             if (this._lastBelowActor !== targetBelow) {
                 if (targetBelow)
                     Main.uiGroup.set_child_below_sibling(this.actor, targetBelow);
@@ -70,6 +88,10 @@ var TilePreviewOverlay = class TilePreviewOverlay {
         let animate = cfg.enableAnimations && Main.animations_enabled;
         let targetW = Math.max(20, rect.width);
         let targetH = Math.max(20, rect.height);
+        let targetRect = { x: rect.x, y: rect.y, width: targetW, height: targetH };
+
+        this._surface.set_size(targetW, targetH);
+        this._backdrop.update(targetRect, cfg.overlayBlur, cfg.borderRadius);
 
         if (!this._showing) {
             this._showing = true;
@@ -159,12 +181,17 @@ var TilePreviewOverlay = class TilePreviewOverlay {
                 duration: 100,
                 mode: Clutter.AnimationMode.EASE_OUT_QUAD,
                 onComplete: () => {
-                    if (!this._showing)
+                    if (!this._showing) {
                         this.actor.hide();
+                        if (this._backdrop)
+                            this._backdrop.clear();
+                    }
                 }
             });
         } else {
             this.actor.hide();
+            if (this._backdrop)
+                this._backdrop.clear();
         }
     }
 
@@ -174,9 +201,14 @@ var TilePreviewOverlay = class TilePreviewOverlay {
 
     destroy() {
         this.actor.remove_all_transitions();
+        if (this._backdrop) {
+            this._backdrop.destroy();
+            this._backdrop = null;
+        }
         if (this.actor.get_parent())
             this.actor.get_parent().remove_child(this.actor);
         this.actor.destroy();
         this.actor = null;
+        this._surface = null;
     }
 };

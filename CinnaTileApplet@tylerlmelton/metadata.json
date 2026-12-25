@@ -3,7 +3,7 @@
     "name": "CinnaTile",
     "author": "tylerlmelton",
     "contributors": "tylerlmelton",
-    "version": "1.0.0",
+    "version": "1.1.1",
     "description": "Companion panel applet for CinnaTile — displays the active tiling layout as a dynamic mini-grid icon and lets you switch layouts, open the Layout Editor, or open CinnaTile Settings.",
     "url": "https://github.com/tylerlmelton/CinnaTile",
     "icon": "icon",
