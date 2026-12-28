@@ -191,7 +191,7 @@ class CinnaTileExtension {
         this._registerAllHotkeys();
         this._registerBridge();
 
-        global.log(`[${this._uuid}] v${this._metadata.version || '1.1.1'} enabled`);
+        global.log(`[${this._uuid}] v${this._metadata.version || '1.2.0'} enabled`);
     }
 
     disable() {

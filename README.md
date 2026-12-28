@@ -1,4 +1,4 @@
-# CinnaTile v1.1.1
+# CinnaTile v1.2.0
 
 A modern window tiling extension (and companion panel applet) for **Cinnamon 6.x** (tested on Cinnamon 6.6 and 6.8), inspired by GNOME's [Tiling Shell](https://github.com/domferr/tilingshell) and Windows 11 Snap Layouts.
 

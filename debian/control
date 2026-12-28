@@ -1,0 +1,28 @@
+Source: cinnatile
+Section: x11
+Priority: optional
+Maintainer: Tyler Melton <tylerlmelton@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/tylerlmelton/CinnaTile
+Vcs-Git: https://github.com/tylerlmelton/CinnaTile.git
+Vcs-Browser: https://github.com/tylerlmelton/CinnaTile
+Rules-Requires-Root: no
+
+Package: cinnatile
+Architecture: all
+Depends:
+ ${misc:Depends},
+ cinnamon (>= 6.0),
+Description: Modern window tiling extension and companion applet for Cinnamon
+ CinnaTile is a modern window tiling extension (CinnaTile@tylerlmelton) and
+ companion panel applet (CinnaTileApplet@tylerlmelton) for the Cinnamon 6.x
+ desktop environment, inspired by GNOME's Tiling Shell and Windows 11 Snap
+ Layouts.
+ .
+ Features include Maximize-button hover Snap Layouts, top-edge Snap Assistant,
+ drag-to-tile zone overlays with multi-tile spanning, smart adjacent window
+ resizing, frosted-glass GPU overlay backdrop blur with live-preview settings
+ slider, an interactive on-screen Layout Editor, automatic system theme and
+ accent matching, configurable gaps and corner radius, multi-monitor and
+ per-workspace layouts, and a dynamic mini-grid companion panel applet.

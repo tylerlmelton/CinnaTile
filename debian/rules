@@ -1,0 +1,45 @@
+#!/usr/bin/make -f
+
+EXT_UUID := CinnaTile@tylerlmelton
+APPLET_UUID := CinnaTileApplet@tylerlmelton
+PKGDIR := $(CURDIR)/debian/cinnatile
+EXTDIR := $(PKGDIR)/usr/share/cinnamon/extensions/$(EXT_UUID)
+APPLETDIR := $(PKGDIR)/usr/share/cinnamon/applets/$(APPLET_UUID)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Pure Cinnamon JS/CSS/JSON extension and applet; no compilation step required
+
+override_dh_auto_test:
+	# Skip automated tests during package build
+
+override_dh_auto_install:
+	install -d "$(EXTDIR)"
+	install -m 0644 \
+		$(EXT_UUID)/backdropBlur.js \
+		$(EXT_UUID)/extension.js \
+		$(EXT_UUID)/layoutEditor.js \
+		$(EXT_UUID)/layoutSwitcher.js \
+		$(EXT_UUID)/layouts.js \
+		$(EXT_UUID)/maximizeHoverPopup.js \
+		$(EXT_UUID)/metadata.json \
+		$(EXT_UUID)/settings-schema.json \
+		$(EXT_UUID)/smartResizer.js \
+		$(EXT_UUID)/snapAssistant.js \
+		$(EXT_UUID)/stylesheet.css \
+		$(EXT_UUID)/themeAccent.js \
+		$(EXT_UUID)/tilePreview.js \
+		$(EXT_UUID)/tilingOverlay.js \
+		$(EXT_UUID)/windowSuggestions.js \
+		$(EXT_UUID)/windowTiler.js \
+		"$(EXTDIR)/"
+	install -d "$(APPLETDIR)"
+	install -m 0644 \
+		$(APPLET_UUID)/README.md \
+		$(APPLET_UUID)/applet.js \
+		$(APPLET_UUID)/icon.svg \
+		$(APPLET_UUID)/metadata.json \
+		$(APPLET_UUID)/stylesheet.css \
+		"$(APPLETDIR)/"
